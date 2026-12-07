@@ -42,12 +42,9 @@ export function HomePage() {
               </h1>
               <p className="text-base text-cream/90 sm:text-lg lg:text-xl">{heroCopy.subtitle}</p>
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:pt-4">
-                <a
-                  className="ui-btn-primary w-full justify-center sm:w-auto"
-                  href={`mailto:${site.email}?subject=INQUIRY%20FOR%20DETAILS&body=Contact%20us%20for%20pricing%20details.`}
-                >
+                <Link className="ui-btn-primary w-full justify-center sm:w-auto" to="/contact">
                   Contact for pricing
-                </a>
+                </Link>
                 <Link className="ui-btn-ghost-light w-full justify-center sm:w-auto" to="/whats-in-stock">
                   What&apos;s in stock
                 </Link>

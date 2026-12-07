@@ -39,8 +39,10 @@ export function BlogPostPage() {
       <div className="ui-cta-panel mt-10 text-left">
         <p className="font-semibold text-ink">Looking for a specific book?</p>
         <p className="mt-1 text-sm text-body-muted">
-          Email <a className="font-semibold text-gold-deep hover:underline" href={`mailto:${site.email}`}>{site.email}</a>{' '}
-          with titles and grades you want—we will respond with availability and pricing.
+          <Link className="font-semibold text-gold-deep hover:underline" to="/contact">
+            Send us a message
+          </Link>{' '}
+          with the titles and grades you want—we will respond with availability and pricing.
         </p>
       </div>
       <Link

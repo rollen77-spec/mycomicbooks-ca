@@ -7,7 +7,6 @@ export const site = {
   metaDescription:
     'Online comic book store that offers vintage, hard to find books.',
   ogDescription: 'Your ultimate source for comics, collectibles, and more!',
-  email: 'sales@mycomicbooks.ca',
   /** Inbox for contact form submissions */
   contactEmail: 'rollen77@gmail.com',
   /** FormSubmit alias for contactEmail (from FormSubmit's activation email) — keeps the address out of the page source. */
@@ -150,7 +149,7 @@ export const posts = [
     image: '/site/blog-joy.jpg',
     body: [
       'Collecting comic books is more than a hobby; it’s a blend of nostalgia, art appreciation, storytelling, and even savvy investing. Whether you are drawn to the vibrant artwork, compelling narratives, or the thrill of finding a rare issue, comic book collecting offers something for everyone.',
-      'We stock vintage and hard-to-find books alongside newer releases. Email us with what you are looking for and we will reply with availability and pricing.',
+      'We stock vintage and hard-to-find books alongside newer releases. Send us a message through our contact form with what you are looking for and we will reply with availability and pricing.',
     ],
   },
 ]
