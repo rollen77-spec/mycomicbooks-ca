@@ -70,4 +70,4 @@ Or connect a GitHub repo in the Vercel dashboard for automatic deploys on push.
 
 - Inventory wording intentionally matches the live GoDaddy page (including legacy typos).
 - Blog path `/f` mirrors the legacy URL structure.
-- Contact goes through the form on `/contact` (FormSubmit → owner inbox). No email address is shown on the site.
+- Contact goes through the form on `/contact` (Web3Forms → owner inbox; key in `site.web3formsKey`). No email address is shown on the site.

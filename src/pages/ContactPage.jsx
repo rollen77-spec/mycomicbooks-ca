@@ -22,58 +22,44 @@ export function ContactPage() {
     setStatus('submitting')
     setErrorMessage('')
 
-    const fields = {
+    const payload = {
+      access_key: site.web3formsKey,
       name: form.name.trim(),
       email: form.email.trim(),
       message: form.message.trim(),
-      _subject: `My Comic Books contact — ${form.name.trim() || 'Website visitor'}`,
-      _template: 'table',
-      _captcha: 'false',
+      subject: `My Comic Books contact — ${form.name.trim() || 'Website visitor'}`,
+      from_name: 'mycomicbooks.ca contact form',
+      botcheck: '',
     }
 
-    if (!fields.name || !fields.email || !fields.message) {
+    if (!payload.name || !payload.email || !payload.message) {
       setStatus('error')
       setErrorMessage('Please fill in your name, email, and message.')
       return
     }
 
-    // Sent as form data (a "simple" request) so the browser doesn't need a CORS
-    // pre-check — FormSubmit stopped answering those, which caused "Load failed".
-    const body = new FormData()
-    Object.entries(fields).forEach(([key, value]) => body.append(key, value))
-
     try {
-      let delivered = false
-      try {
-        const response = await fetch(`https://formsubmit.co/ajax/${site.formSubmitKey}`, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body,
-        })
-        const data = await response.json().catch(() => ({}))
-        if (!response.ok || String(data.success) === 'false') {
-          throw new Error(data.message || 'Something went wrong sending your message.')
-        }
-        delivered = true
-      } catch (error) {
-        // Network/CORS failure (Safari: "Load failed", Chrome: "Failed to fetch"):
-        // fall back to FormSubmit's standard endpoint, which doesn't need CORS.
-        if (!(error instanceof TypeError)) throw error
-      }
-
-      if (!delivered) {
-        await fetch(`https://formsubmit.co/${site.formSubmitKey}`, {
-          method: 'POST',
-          mode: 'no-cors',
-          body,
-        })
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || data.success !== true) {
+        throw new Error(data.message || 'Something went wrong sending your message.')
       }
 
       setStatus('success')
       setForm(initial)
     } catch (error) {
       setStatus('error')
-      setErrorMessage(error instanceof Error ? error.message : 'Unable to send right now.')
+      setErrorMessage(
+        error instanceof TypeError
+          ? 'We couldn’t reach our mail service. Please check your connection and try again.'
+          : error instanceof Error
+            ? error.message
+            : 'Unable to send right now.',
+      )
     }
   }
 

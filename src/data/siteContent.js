@@ -7,8 +7,8 @@ export const site = {
   metaDescription:
     'Online comic book store that offers vintage, hard to find books.',
   ogDescription: 'Your ultimate source for comics, collectibles, and more!',
-  /** FormSubmit alias for the owner's inbox (from FormSubmit's activation email) — keeps the address out of the page source. */
-  formSubmitKey: 'c12acb69a82224c6139bf5993019aba0',
+  /** Web3Forms access key (public by design) — contact form submissions are emailed to the owner's inbox. */
+  web3formsKey: '30525533-7182-49d7-a818-837ce2157515',
   themeColor: '#fec52d',
 }
 
