@@ -4,6 +4,14 @@
  * Cover photos: pulled from the same page (GoDaddy CDN) and saved under /public/site/stock/.
  */
 
+/** URL-safe anchor id for an inventory item, e.g. "ASM #20" → "asm-20". */
+export function stockSlug(name) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
 export const stockPage = {
   title: 'COMIC INVENTORY',
   navLabel: "What's in stock",
@@ -133,6 +141,8 @@ export const stockSections = [
       {
         name: 'Giant Size X-men #1',
         cover: '/site/stock/IMG_1181.png',
+        /** Wide screenshot — crops poorly in the homepage rotating gallery. */
+        hideFromHomeGallery: true,
         bullets: [
           'First appearance of the New X-men (Storm, NightCrawler, Colossus and Thunderbird)',
           'Dated: 01/1965',

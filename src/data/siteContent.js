@@ -19,10 +19,11 @@ export const heroCopy = {
 }
 
 export const homeInventoryPromo = {
-  banner: {
-    src: '/site/comics-galore-banner.png',
-    alt: 'Check Out Our Comic Inventory — classic Marvel comic book covers',
+  /** Rotating gallery of covers pulled from src/data/stockInventory.js. {count} = number of books in stock. */
+  gallery: {
+    eyebrow: 'Fresh off the shelf',
     title: 'Check Out Our Comic Inventory',
+    body: '{count} vintage keys in stock right now — first appearances, CGC slabs, and Silver Age gems. Tap a cover for the details.',
   },
   midCta: {
     heading: 'Browse our comic inventory',

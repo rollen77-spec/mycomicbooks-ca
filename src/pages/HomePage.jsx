@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ComicFlipbook } from '../components/ComicFlipbook.jsx'
 import { HeroAnimation } from '../components/HeroAnimation.jsx'
 import { InventoryCta } from '../components/InventoryCta.jsx'
+import { StockCarousel } from '../components/StockCarousel.jsx'
 import {
   comicIssue,
   heroCopy,
@@ -59,24 +60,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ink px-4 py-6 sm:px-6 sm:py-10" aria-label="Comics showcase">
-        <div className="mx-auto max-w-6xl text-center">
-          <h2 className="mx-auto max-w-2xl px-1 font-display text-xl leading-snug tracking-wide text-brand text-balance drop-shadow-[2px_2px_0_#c41e3a] sm:text-2xl md:text-3xl lg:text-4xl">
-            {homeInventoryPromo.banner.title}
-          </h2>
-          <figure className="mx-auto mt-4 w-full max-w-[20rem] sm:mt-5 sm:max-w-md md:max-w-xl lg:max-w-2xl">
-            <img
-              src={homeInventoryPromo.banner.src}
-              alt={homeInventoryPromo.banner.alt}
-              className="block h-auto w-full"
-              width={1024}
-              height={571}
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
-        </div>
-      </section>
+      <StockCarousel {...homeInventoryPromo.gallery} />
 
       {quotes.map((q) => (
         <section

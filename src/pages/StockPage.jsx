@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { stockPage, stockSections } from '../data/stockInventory.js'
+import { Link, useLocation } from 'react-router-dom'
+import { stockPage, stockSections, stockSlug } from '../data/stockInventory.js'
 import { site } from '../data/siteContent.js'
 
 function InventoryCard({ item }) {
   return (
-    <article className="ui-card flex h-full flex-col">
+    <article
+      id={stockSlug(item.name)}
+      className="ui-card flex h-full scroll-mt-28 flex-col target:ring-4 target:ring-brand target:ring-offset-2"
+    >
       {item.cover ? (
         <div className="aspect-[2/3] w-full shrink-0 overflow-hidden bg-neutral-200">
           <img
@@ -44,9 +47,19 @@ function CtaBand({ heading, body, ctaLabel, to }) {
 }
 
 export function StockPage() {
+  const { hash } = useLocation()
+
   useEffect(() => {
     document.title = `WHATS IN STOCK | ${site.name}`
   }, [])
+
+  /* Deep links from the homepage gallery, e.g. /whats-in-stock#asm-20 */
+  useEffect(() => {
+    if (!hash) return
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (!el) return
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }, [hash])
 
   const [first, second] = stockSections
 
