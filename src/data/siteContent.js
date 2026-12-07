@@ -7,9 +7,7 @@ export const site = {
   metaDescription:
     'Online comic book store that offers vintage, hard to find books.',
   ogDescription: 'Your ultimate source for comics, collectibles, and more!',
-  /** Inbox for contact form submissions */
-  contactEmail: 'rollen77@gmail.com',
-  /** FormSubmit alias for contactEmail (from FormSubmit's activation email) — keeps the address out of the page source. */
+  /** FormSubmit alias for the owner's inbox (from FormSubmit's activation email) — keeps the address out of the page source. */
   formSubmitKey: 'c12acb69a82224c6139bf5993019aba0',
   themeColor: '#fec52d',
 }
