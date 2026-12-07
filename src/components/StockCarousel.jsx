@@ -83,20 +83,18 @@ export function StockCarousel({ title, eyebrow, body }) {
   return (
     <section
       ref={sectionRef}
-      className="stock-carousel relative isolate overflow-hidden bg-ink px-4 py-12 text-cream sm:px-6 sm:py-16"
+      className="stock-carousel relative isolate overflow-hidden border-y border-ink/10 bg-brand px-4 py-14 text-ink sm:px-6"
       aria-roledescription="carousel"
       aria-label="Comics in stock"
     >
       {/* Comic-style backdrop: halftone dots + spotlight + speed lines */}
       <div className="stock-carousel-halftone pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div className="stock-carousel-burst pointer-events-none absolute left-1/2 top-[46%] -z-10 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink to-transparent" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink to-transparent" aria-hidden="true" />
 
       <div className="mx-auto max-w-6xl">
         <header className="text-center">
           {eyebrow ? (
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink/70">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
@@ -104,11 +102,11 @@ export function StockCarousel({ title, eyebrow, body }) {
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="mx-auto mt-4 max-w-3xl px-1 font-display text-3xl leading-tight tracking-wide text-brand text-balance drop-shadow-[3px_3px_0_#c41e3a] sm:text-4xl md:text-5xl">
+          <h2 className="mx-auto mt-2 max-w-3xl px-1 font-display text-3xl tracking-wide text-ink text-balance sm:text-4xl">
             {title}
           </h2>
           {body ? (
-            <p className="mx-auto mt-4 max-w-2xl text-base text-cream/80 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-2xl text-ink/80">
               {body.replace('{count}', String(total))}
             </p>
           ) : null}
@@ -211,28 +209,28 @@ export function StockCarousel({ title, eyebrow, body }) {
 
         {/* Caption for the cover in front */}
         <div className="mx-auto mt-6 max-w-xl text-center" aria-live="polite" aria-atomic="true">
-          <p className="font-display text-2xl tracking-wide text-cream sm:text-3xl">{current.name}</p>
-          <p className="mt-1 text-base text-cream/75 sm:text-lg">{info.keyLine}</p>
+          <p className="font-display text-xl tracking-wide text-ink sm:text-2xl">{current.name}</p>
+          <p className="mt-1 text-ink/80">{info.keyLine}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wide">
             {info.grade ? (
-              <span className="rounded-md border border-brand/40 bg-brand/15 px-2.5 py-1 text-brand">{info.grade}</span>
+              <span className="rounded-md bg-ink px-2.5 py-1 text-brand">{info.grade}</span>
             ) : null}
             {info.year ? (
-              <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-cream/80">{info.year}</span>
+              <span className="rounded-md border border-ink/25 px-2.5 py-1 text-ink">{info.year}</span>
             ) : null}
             {info.signed ? (
-              <span className="rounded-md border border-red-500/50 bg-red-600/20 px-2.5 py-1 text-red-200">Signed</span>
+              <span className="rounded-md bg-red-600 px-2.5 py-1 text-white">Signed</span>
             ) : null}
           </div>
         </div>
 
         {/* Progress / counter */}
-        <div className="mx-auto mt-6 flex max-w-xs items-center gap-3 text-xs font-semibold tabular-nums tracking-wider text-cream/60">
+        <div className="mx-auto mt-6 flex max-w-xs items-center gap-3 text-xs font-semibold tabular-nums tracking-wider text-ink/60">
           <span>{String(active + 1).padStart(2, '0')}</span>
-          <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+          <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-ink/15">
             <div
               key={`${active}-${playing}`}
-              className={['absolute inset-y-0 left-0 rounded-full bg-brand', playing ? 'stock-carousel-progress' : ''].join(' ')}
+              className={['absolute inset-y-0 left-0 rounded-full bg-ink', playing ? 'stock-carousel-progress' : ''].join(' ')}
               style={playing ? { animationDuration: `${AUTOPLAY_MS}ms` } : { width: `${((active + 1) / count) * 100}%` }}
             />
           </div>
@@ -247,7 +245,7 @@ export function StockCarousel({ title, eyebrow, body }) {
               <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
-          <Link to="/contact" className="ui-btn-ghost-light w-full justify-center sm:w-auto">
+          <Link to="/contact" className="stock-carousel-cta-ghost w-full sm:w-auto">
             Ask about pricing
           </Link>
         </div>

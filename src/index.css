@@ -110,26 +110,16 @@
   }
 }
 
-/* ---------- Homepage "What's in stock" rotating gallery ---------- */
+/* ---------- Homepage "What's in stock" rotating gallery (yellow band) ---------- */
 .stock-carousel-halftone {
-  background-image: radial-gradient(rgb(254 197 45 / 0.13) 1.2px, transparent 1.6px);
+  background-image: radial-gradient(rgb(22 22 22 / 0.09) 1.2px, transparent 1.6px);
   background-size: 14px 14px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, transparent 25%, #000 80%);
 }
 
 .stock-carousel-burst {
-  background:
-    radial-gradient(circle, rgb(254 197 45 / 0.22) 0%, rgb(196 30 58 / 0.12) 32%, transparent 62%),
-    repeating-conic-gradient(from 0deg, rgb(254 197 45 / 0.06) 0deg 6deg, transparent 6deg 18deg);
+  background: radial-gradient(circle, rgb(255 255 255 / 0.45) 0%, rgb(255 255 255 / 0.12) 40%, transparent 65%);
   border-radius: 9999px;
-  mask-image: radial-gradient(circle, #000 25%, transparent 68%);
-  animation: stock-carousel-spin 90s linear infinite;
-}
-
-@keyframes stock-carousel-spin {
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
 }
 
 .stock-carousel-stage {
@@ -143,7 +133,7 @@
 }
 
 .stock-carousel-stage:focus-visible {
-  box-shadow: 0 0 0 2px rgb(254 197 45 / 0.6);
+  box-shadow: 0 0 0 2px rgb(22 22 22 / 0.5);
   border-radius: 1rem;
 }
 
@@ -174,28 +164,22 @@
   width: 100%;
   overflow: hidden;
   border-radius: 0.75rem;
-  background: #222;
-  border: 3px solid rgb(255 255 255 / 0.1);
-  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.8);
-  transition:
-    border-color 500ms ease,
-    box-shadow 500ms ease;
+  background: #161616;
+  border: 1px solid rgb(22 22 22 / 0.15);
+  box-shadow: 0 14px 30px -12px rgb(22 22 22 / 0.45);
+  transition: box-shadow 500ms ease;
 }
 
-.stock-carousel-card[style*='--o: 0;'] .stock-carousel-frame,
 .stock-carousel-card[aria-hidden='false'] .stock-carousel-frame {
-  border-color: #fec52d;
-  box-shadow:
-    6px 6px 0 #c41e3a,
-    0 0 0 1px rgb(0 0 0 / 0.6),
-    0 30px 60px -15px rgb(254 197 45 / 0.35);
+  border-color: rgb(22 22 22 / 0.25);
+  box-shadow: 0 28px 50px -16px rgb(22 22 22 / 0.6);
 }
 
 .stock-carousel-shade {
   position: absolute;
   inset: 0;
-  background: #161616;
-  opacity: calc(var(--abs) * 0.28);
+  background: #fec52d;
+  opacity: calc(var(--abs) * 0.22);
   transition: opacity 600ms ease;
 }
 
@@ -216,25 +200,25 @@
   opacity: 1;
 }
 
-/* Starburst "KEY ISSUE!" badge */
+/* "KEY ISSUE" badge */
 .stock-carousel-badge {
   position: absolute;
-  top: -1.1rem;
-  right: -1.3rem;
+  top: -1rem;
+  right: -1.2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 5.25rem;
-  height: 5.25rem;
-  background: #c41e3a;
-  color: #fec52d;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1;
+  width: 5rem;
+  height: 5rem;
+  background: #dc2626;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.05;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  text-shadow: 1px 1px 0 #161616;
+  letter-spacing: 0.05em;
   clip-path: polygon(
     50% 0%, 61% 15%, 79% 7%, 80% 25%, 98% 28%, 88% 44%, 100% 58%, 83% 66%, 87% 84%, 69% 83%,
     61% 100%, 50% 88%, 37% 100%, 31% 83%, 12% 86%, 16% 67%, 0% 58%, 12% 44%, 2% 28%, 20% 25%,
@@ -242,7 +226,6 @@
   );
   transform: rotate(12deg);
   animation: stock-carousel-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  filter: drop-shadow(2px 3px 0 #161616);
   pointer-events: none;
 }
 
@@ -265,26 +248,18 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 2px solid #161616;
-  background: #fec52d;
-  color: #161616;
-  box-shadow: 3px 3px 0 #c41e3a;
+  background: #161616;
+  color: #fec52d;
+  box-shadow: 0 6px 16px -6px rgb(22 22 22 / 0.6);
   transform: translateY(-50%);
   transition:
     transform 150ms ease,
-    box-shadow 150ms ease,
     background 150ms ease;
 }
 
 .stock-carousel-arrow:hover {
-  background: #ffd75a;
-  transform: translateY(calc(-50% - 2px));
-  box-shadow: 4px 5px 0 #c41e3a;
-}
-
-.stock-carousel-arrow:active {
-  transform: translateY(-50%) translate(2px, 2px);
-  box-shadow: 1px 1px 0 #c41e3a;
+  background: #2a2a2a;
+  transform: translateY(-50%) scale(1.06);
 }
 
 .stock-carousel-progress {
@@ -300,58 +275,29 @@
   }
 }
 
+/* Buttons on the yellow band — same shape/type as .ui-btn-primary, inverted colours */
 .stock-carousel-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  border-radius: 0.6rem;
-  border: 2px solid #161616;
-  background: #fec52d;
-  padding: 0.95rem 1.75rem;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #161616;
-  box-shadow: 5px 5px 0 #c41e3a;
-  transition:
-    transform 150ms ease,
-    box-shadow 150ms ease,
-    background 150ms ease;
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-ink bg-ink px-5 py-3 text-sm font-semibold uppercase tracking-wide text-brand shadow-sm transition duration-200 hover:bg-neutral-800 hover:shadow-md;
 }
 
-.stock-carousel-cta:hover {
-  background: #ffd75a;
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 #c41e3a;
-}
-
-.stock-carousel-cta:active {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 #c41e3a;
+.stock-carousel-cta-ghost {
+  @apply inline-flex items-center justify-center rounded-lg border border-ink/40 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-ink transition duration-200 hover:border-ink hover:bg-ink/5;
 }
 
 @media (max-width: 639px) {
   .stock-carousel-stage {
     --gap: calc(var(--card-w) * 0.5);
   }
-  .stock-carousel-cta {
-    font-size: 1rem;
-    padding: 0.85rem 1.1rem;
-    white-space: nowrap;
-  }
   .stock-carousel-badge {
     width: 4.25rem;
     height: 4.25rem;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     right: -0.75rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stock-carousel-card,
-  .stock-carousel-burst,
   .stock-carousel-badge {
     animation: none;
     transition: none;
