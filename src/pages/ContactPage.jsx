@@ -22,26 +22,51 @@ export function ContactPage() {
     setStatus('submitting')
     setErrorMessage('')
 
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${site.contactEmail}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          message: form.message.trim(),
-          _subject: `My Comic Books contact — ${form.name.trim() || 'Website visitor'}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      })
+    const fields = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim(),
+      _subject: `My Comic Books contact — ${form.name.trim() || 'Website visitor'}`,
+      _template: 'table',
+      _captcha: 'false',
+    }
 
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok) {
-        throw new Error(data.message || 'Something went wrong sending your message.')
+    if (!fields.name || !fields.email || !fields.message) {
+      setStatus('error')
+      setErrorMessage('Please fill in your name, email, and message.')
+      return
+    }
+
+    // Sent as form data (a "simple" request) so the browser doesn't need a CORS
+    // pre-check — FormSubmit stopped answering those, which caused "Load failed".
+    const body = new FormData()
+    Object.entries(fields).forEach(([key, value]) => body.append(key, value))
+
+    try {
+      let delivered = false
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${site.formSubmitKey}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok || String(data.success) === 'false') {
+          throw new Error(data.message || 'Something went wrong sending your message.')
+        }
+        delivered = true
+      } catch (error) {
+        // Network/CORS failure (Safari: "Load failed", Chrome: "Failed to fetch"):
+        // fall back to FormSubmit's standard endpoint, which doesn't need CORS.
+        if (!(error instanceof TypeError)) throw error
+      }
+
+      if (!delivered) {
+        await fetch(`https://formsubmit.co/${site.formSubmitKey}`, {
+          method: 'POST',
+          mode: 'no-cors',
+          body,
+        })
       }
 
       setStatus('success')

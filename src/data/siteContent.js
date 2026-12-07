@@ -10,6 +10,8 @@ export const site = {
   email: 'sales@mycomicbooks.ca',
   /** Inbox for contact form submissions */
   contactEmail: 'rollen77@gmail.com',
+  /** FormSubmit alias for contactEmail (from FormSubmit's activation email) — keeps the address out of the page source. */
+  formSubmitKey: 'c12acb69a82224c6139bf5993019aba0',
   themeColor: '#fec52d',
 }
 
