@@ -95,10 +95,6 @@ export function StockCarousel({ title, eyebrow, body }) {
         <header className="text-center">
           {eyebrow ? (
             <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink/70">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-              </span>
               {eyebrow}
             </p>
           ) : null}

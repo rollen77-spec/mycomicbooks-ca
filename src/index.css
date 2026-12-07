@@ -179,7 +179,7 @@
   position: absolute;
   inset: 0;
   background: #fec52d;
-  opacity: calc(var(--abs) * 0.22);
+  opacity: calc(var(--abs) * 0.14);
   transition: opacity 600ms ease;
 }
 
